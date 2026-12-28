@@ -2,7 +2,7 @@
 /**
  * ContextKeeper
  *
- * Copyright 2022 by Thomas Jakobi <office@treehillstudio.com>
+ * Copyright 2022-2026 by Thomas Jakobi <office@treehillstudio.com>
  *
  * @package contextkeeper
  * @subpackage classfile

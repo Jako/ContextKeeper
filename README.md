@@ -1,13 +1,16 @@
-[![Default Lexicon](https://hosted.weblate.org/widgets/modx-extras/-/modx-contextkeeper-standard/svg-badge.svg)](https://hosted.weblate.org/projects/modx-extras/modx-contextkeeper-standard/)
+[![Default Lexicon](https://hosted.weblate.org/widget/modx-extras/contextkeeper/standard/svg-badge.svg)](https://hosted.weblate.org/projects/modx-extras/contextkeeper/standard/)
 
 # ContextKeeper
 
-Avoid saving resources in the wrong context.
+Prevent resources from being saved in the wrong context.
 
 ## Features
 
 * Check for writable contexts in system/usergroup/user settings.
-* Disallow saving ressources in not writable contexts.
+* Disallow saving resources in not writable contexts.
+* Disallow deleting resources in not writable contexts.
+* Disallow moving resources from/in/to not writable contexts.
+* Disallow publishing and unpublishing resources in not writable contexts.
 * Move duplicated resources to the first writable context.
 * Move duplicated Babel resources to the first writable context.
 
@@ -29,4 +32,4 @@ The project is licensed under the [GPLv2 license](https://github.com/Jako/Contex
 
 ## Translations
 
-Translations of the package can be made for the [Default Lexicon](https://hosted.weblate.org/projects/modx-extras/modx-contextkeeper-standard/) and the [System Setting Lexicon](https://hosted.weblate.org/projects/modx-extras/modx-contextkeeper-system-settings/)
+Translations of the package can be made for the [Default Lexicon](https://hosted.weblate.org/projects/modx-extras/contextkeeper/standard/) and the [System Setting Lexicon](https://hosted.weblate.org/projects/modx-extras/contextkeeper/system-settings/)

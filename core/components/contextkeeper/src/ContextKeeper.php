@@ -2,7 +2,7 @@
 /**
  * ContextKeeper
  *
- * Copyright 2022 by Thomas Jakobi <office@treehillstudio.com>
+ * Copyright 2022-2026 by Thomas Jakobi <office@treehillstudio.com>
  *
  * @package contextkeeper
  * @subpackage classfile
@@ -39,7 +39,7 @@ class ContextKeeper
      * The version
      * @var string $version
      */
-    public $version = '1.0.3';
+    public $version = '1.0.4';
 
     /**
      * The class options
@@ -56,9 +56,6 @@ class ContextKeeper
     public function __construct(modX &$modx, $options = [])
     {
         $this->modx =& $modx;
-        $this->namespace = $this->getOption('namespace', $options, $this->namespace);
-        $this->packageName = $this->modx->lexicon('contextkeeper');
-
         $corePath = $this->getOption('core_path', $options, $this->modx->getOption('core_path', null, MODX_CORE_PATH) . 'components/' . $this->namespace . '/');
         $assetsPath = $this->getOption('assets_path', $options, $this->modx->getOption('assets_path', null, MODX_ASSETS_PATH) . 'components/' . $this->namespace . '/');
         $assetsUrl = $this->getOption('assets_url', $options, $this->modx->getOption('assets_url', null, MODX_ASSETS_URL) . 'components/' . $this->namespace . '/');
@@ -99,6 +96,8 @@ class ContextKeeper
 
         $lexicon = $this->modx->getService('lexicon', 'modLexicon');
         $lexicon->load($this->namespace . ':default');
+
+        $this->packageName = $this->modx->lexicon('contextkeeper');
     }
 
     /**

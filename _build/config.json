@@ -1,15 +1,15 @@
 {
   "name": "ContextKeeper",
   "lowCaseName": "contextkeeper",
-  "description": "Avoid saving resources in the wrong context",
+  "description": "Prevent resources from being saved in the wrong context",
   "author": "Thomas Jakobi",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "package": {
     "elements": {
       "plugins": [
         {
           "name": "ContextKeeper",
-          "description": "Avoid saving resources in the wrong context",
+          "description": "Prevent resources from being saved in the wrong context",
           "file": "contextkeeper.plugin.php",
           "events": [
             "OnBabelDuplicate",
@@ -64,6 +64,9 @@
     "readme": "docs/readme.md",
     "license": "docs/license.md",
     "changelog": "docs/changelog.md",
+    "setupOptions": {
+      "source": "setup.options.php"
+    },
     "resolver": {
       "after": [
         "resolve.cleanup.php",

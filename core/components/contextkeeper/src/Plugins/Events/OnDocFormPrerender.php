@@ -14,17 +14,14 @@ class OnDocFormPrerender extends Plugin
     public function process()
     {
         $writableContexts = $this->contextkeeper->getOption('writableContexts');
-        $disableSave = false;
+        // In new mode the event gets no resource, but the controller resource already has the target context
+        /** @var \modResource $resource */
+        $resource = ($this->modx->getOption('mode', $this->scriptProperties) === modSystemEvent::MODE_NEW) ?
+            $this->modx->controller->resource :
+            $this->modx->getOption('resource', $this->scriptProperties);
 
-        if ($this->modx->getOption('mode', $this->scriptProperties) === modSystemEvent::MODE_NEW) {
-            $disableSave = true;
-        } else {
-            /** @var \modResource $resource */
-            $resource = $this->modx->getOption('resource', $this->scriptProperties);
-            if (!$resource || !in_array($resource->get('context_key'), $writableContexts)) {
-                $disableSave = true;
-            }
-        }
+        $disableSave = (!$resource || !in_array($resource->get('context_key'), $writableContexts)) &&
+            (!empty($writableContexts) || $this->contextkeeper->getOption('checkEmpty'));
         if ($disableSave) {
             $this->modx->controller->addHtml('
 <script type="text/javascript">
